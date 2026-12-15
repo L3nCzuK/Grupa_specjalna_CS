@@ -21,6 +21,7 @@
         <button type="button" class="filtr-btn" data-filtr="smoke">Smoke</button>
         <button type="button" class="filtr-btn" data-filtr="flash">Flash</button>
         <button type="button" class="filtr-btn" data-filtr="molotov">Molotov</button>
+        <button type="button" class="filtr-btn" data-filtr="combos">Combos</button>
       </nav>
     </aside>
 
@@ -94,6 +95,11 @@
           <img src="image/smoke_img.png" alt="Smoke 10">
         </a>
 
+        <!-- COMBOS 1 (zaznaczony punkt I11) -->
+        <a href="#combos-1" class="ikona-granatu typ-combos" data-id="combos-1" data-typ="combos" style="top: 63.5%; left: 51.5%;" data-nazwa="DONK-WALL">
+          <img src="image/smoke_img.png" alt="A Execute Combo">
+        </a>
+
       </div>
     </main>
 
@@ -137,6 +143,17 @@
           {
             nazwa: "smoke ct z rampy",
             embed: "https://www.youtube.com/embed/9rIKnRhYiMw"
+          }
+        ]
+      },
+      "combos-1": {
+        tytul: "A EXECUTE COMBO",
+        typ: "COMBOS",
+        opis: "Zestaw granatów na wejście na A.",
+        filmy: [
+          {
+            nazwa: "Wariant 1",
+            embed: ""
           }
         ]
       }
@@ -207,6 +224,7 @@
           };
 
           filmTyp.textContent = dane.typ;
+          filmTyp.className = "badge-typ typ-" + (ikona.dataset.typ || "smoke");
           filmTytul.textContent = dane.tytul;
           filmOpis.textContent = dane.opis;
 
@@ -216,7 +234,13 @@
                 <article class="karta-filmu">
                   <h3>${film.nazwa}</h3>
                   <div class="wideo-proporcje">
-                    <iframe src="${film.embed}" title="${film.nazwa}" allowfullscreen></iframe>
+                    <iframe
+                      src="${film.embed}"
+                      title="${film.nazwa}"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen>
+                    </iframe>
                   </div>
                 </article>
               `;
