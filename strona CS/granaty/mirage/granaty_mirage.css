@@ -220,6 +220,11 @@ body {
   padding: 12px;
 }
 
+.badge-typ.typ-combos {
+  background-color: rgba(230, 157, 36, 0.2);
+  color: #e69d24;
+}
+
 /* OBSZAR RADARU: na starcie na środku, w widoku podzielonym przesunięty w prawo */
 .radar-wrapper {
   flex: 1;
