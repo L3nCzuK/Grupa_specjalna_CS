@@ -1,0 +1,361 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #12151c;
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* UKŁAD GŁÓWNY */
+.uklad-radaru {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 40px);
+  gap: 24px;
+}
+
+/* BOCZNA NAWIGACJA */
+.panel-boczny {
+  width: 210px;
+  flex-shrink: 0;
+  background-color: #171c26;
+  border: 2px solid #263042;
+  border-radius: 16px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 20px;
+  z-index: 10;
+}
+
+.bok-tytul {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e69d24;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #263042;
+}
+
+.przycisk-powrot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background-color: #12151c;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 2px solid #2d384d;
+  border-radius: 12px;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.przycisk-powrot:hover {
+  background-color: #e69d24;
+  border-color: #e69d24;
+  color: #12151c;
+}
+
+.nawigacja-boczna {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filtr-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  background-color: #12151c;
+  color: #cbd5e1;
+  border: 2px solid #263042;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.filtr-btn:hover,
+.filtr-btn.aktywny {
+  background-color: #e69d24;
+  border-color: #e69d24;
+  color: #12151c;
+  transform: translateX(3px);
+}
+
+/* PANEL Z FILMAMI (ukryty na start, wysuwa się po kliknięciu ikonki) */
+.panel-filmow {
+  display: none;
+  flex: 1.15;
+  min-width: 340px;
+  background-color: #171c26;
+  border: 2px solid #263042;
+  border-radius: 16px;
+  padding: 22px;
+  flex-direction: column;
+  gap: 16px;
+  animation: wjazdPanelu 0.25s ease;
+}
+
+.uklad-radaru.widok-podzielony .panel-filmow {
+  display: flex;
+}
+
+@keyframes wjazdPanelu {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.panel-filmow-naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #263042;
+}
+
+.badge-typ {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background-color: rgba(96, 165, 250, 0.18);
+  color: #60a5fa;
+  margin-bottom: 6px;
+}
+
+.panel-filmow-naglowek h2 {
+  font-size: 1.5rem;
+  color: #e69d24;
+}
+
+.zamknij-filmy-btn {
+  padding: 8px 13px;
+  background-color: #12151c;
+  color: #cbd5e1;
+  border: 2px solid #2d384d;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.zamknij-filmy-btn:hover {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.film-opis {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.lista-filmow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.karta-filmu {
+  background-color: #12151c;
+  border: 1px solid #263042;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.karta-filmu h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: #f8fafc;
+}
+
+.wideo-proporcje {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wideo-proporcje iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.wideo-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px dashed #2d384d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 0.92rem;
+  text-align: center;
+  padding: 12px;
+}
+
+/* OBSZAR RADARU: na starcie na środku, w widoku podzielonym przesunięty w prawo */
+.radar-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 40px);
+  transition: all 0.3s ease;
+}
+
+.uklad-radaru.widok-podzielony .radar-wrapper {
+  flex: 0.85;
+  justify-content: flex-end;
+  position: sticky;
+  top: 20px;
+}
+
+.radar-box {
+  position: relative;
+  width: min(82vh, 760px);
+  aspect-ratio: 1 / 1;
+  border: 3px solid #2d384d;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #0b0d12;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  transition: width 0.3s ease;
+}
+
+.uklad-radaru.widok-podzielony .radar-box {
+  width: min(68vh, 560px);
+}
+
+.radar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* IKONKA GRANATU NA MAPIE (sam obrazek bez kółka) */
+.ikona-granatu {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 2;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.ikona-granatu img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.ikona-granatu:hover {
+  transform: translate(-50%, -50%) scale(1.22);
+  z-index: 5;
+  filter: drop-shadow(0 0 8px rgba(230, 157, 36, 0.8));
+}
+
+/* Ukrywa ikonki niepasujące do wybranego filtra lub wybranego smoke'a */
+.ikona-granatu.ukryta {
+  display: none;
+}
+
+/* Podpowiedź po najechaniu na ikonkę */
+.ikona-granatu::after {
+  content: attr(data-nazwa);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background-color: #0b0d12;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid #334155;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.ikona-granatu:hover::after {
+  opacity: 1;
+}
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 1050px) {
+  .uklad-radaru {
+    flex-direction: column;
+  }
+
+  .panel-boczny {
+    width: 100%;
+    position: static;
+  }
+
+  .nawigacja-boczna {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .filtr-btn {
+    width: auto;
+  }
+
+  .radar-wrapper,
+  .uklad-radaru.widok-podzielony .radar-wrapper {
+    width: 100%;
+    min-height: auto;
+    justify-content: center;
+    position: static;
+  }
+
+  .panel-filmow {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .radar-box,
+  .uklad-radaru.widok-podzielony .radar-box {
+    width: 100%;
+  }
+
+  .ikona-granatu img {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="granaty.css">
+  <title>Granaty — Grupa_Specjalna_CS</title>
+</head>
+<body>
+
+  <div class="strona-granaty">
+    <div class="gora">
+      <a href="C:\Users\Admin\Desktop\strona CS\main.html" class="przycisk-powrot">powrót</a>
+    </div>
+
+    <main class="siatka-map">
+      <a href="C:\Users\Admin\Desktop\strona CS\granaty\mirage\granaty-mirage.html" class="kafelek-mapy mapa-mirage">
+        <span>mirage</span>
+      </a>
+
+      <a href="granaty-ancient.html" class="kafelek-mapy mapa-ancient">
+        <span>ancient</span>
+      </a>
+
+      <a href="granaty-cache.html" class="kafelek-mapy mapa-cache">
+        <span>cache</span>
+      </a>
+
+
+
+      <a href="granaty-inferno.html" class="kafelek-mapy mapa-inferno">
+        <span>inferno</span>
+      </a>
+
+      <a href="granaty-dust2.html" class="kafelek-mapy mapa-dust2">
+        <span>dust II</span>
+      </a>
+
+      <a href="granaty-nuke.html" class="kafelek-mapy mapa-nuke">
+        <span>nuke</span>
+      </a>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("a[href]").forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || link.target === "_blank") return;
+
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          document.body.classList.add("wychodzenie");
+
+          setTimeout(() => {
+            window.location.href = href;
+          }, 220);
+        });
+      });
+    });
+  </script>
+  
+</body>
+</html>

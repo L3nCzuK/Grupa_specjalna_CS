@@ -1,0 +1,196 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes wejscieStrony {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #12151c;
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 20px;
+  opacity: 1;
+  animation: wejscieStrony 0.3s ease-out;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+body.wychodzenie {
+  opacity: 0;
+  transform: scale(0.99);
+}
+
+/* Zewnętrzna ramka jak na szkicu */
+.strona-granaty {
+  min-height: calc(100vh - 40px);
+  border: 4px solid #0b0d12;
+  background-color: #181d27;
+  padding: 22px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Lewy górny róg: przycisk powrót */
+.gora {
+  display: flex;
+  align-items: center;
+}
+
+.przycisk-powrot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 26px;
+  background-color: #12151c;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: 3px solid #000000;
+  border-radius: 16px;
+  transition: transform 0.15s, background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.przycisk-powrot:hover {
+  background-color: #e69d24;
+  color: #12151c;
+  border-color: #e69d24;
+  transform: translateY(-2px);
+}
+
+/* Siatka 3 kolumny x 2 rzędy */
+.siatka-map {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 32px;
+  align-content: stretch;
+}
+
+/* Klikalne okienko mapy */
+.kafelek-mapy {
+  position: relative;
+  min-height: 210px;
+  border: 4px solid #000000;
+  border-radius: 42px;
+  text-decoration: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;     /* Wyśrodkowanie w pionie */
+  justify-content: center; /* Wyśrodkowanie w poziomie */
+  padding: 20px;
+  overflow: hidden;
+  background-color: #232b3b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Warstwa ze zdjęciem mapy — powiększa się po najechaniu */
+.kafelek-mapy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--tlo-mapy);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.35s ease;
+}
+
+/* Ciemna warstwa nad zdjęciem mapy dla czytelności napisu */
+.kafelek-mapy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(10, 13, 20, 0.45);
+  transition: background 0.25s;
+}
+
+.kafelek-mapy span {
+  position: relative;
+  z-index: 2;
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase; /* Duże litery np. MIRAGE, ANCIENT, DUST II */
+  text-align: center;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.95);
+  transition: transform 0.25s ease;
+}
+
+.kafelek-mapy:hover {
+  border-color: #e69d24;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.kafelek-mapy:hover::after {
+  transform: scale(1.1); /* Powiększenie samego zdjęcia w tle */
+}
+
+.kafelek-mapy:hover::before {
+  background: rgba(10, 13, 20, 0.25);
+}
+
+.kafelek-mapy:hover span {
+  transform: scale(1.05);
+}
+
+/* Podmień ścieżki na swoje zdjęcia map (np. w folderze img/) */
+.mapa-mirage {
+  --tlo-mapy: url("image/Mirage_CS2.jpg");
+}
+
+.mapa-ancient {
+  --tlo-mapy: url("image/ancient_cs2.jpg");
+}
+
+.mapa-cache {
+  --tlo-mapy: url("image/cache_cs2.jpg");
+}
+
+.mapa-inferno {
+  --tlo-mapy: url("image/inferno_CS2.jpeg");
+}
+
+.mapa-dust2 {
+  --tlo-mapy: url("image/Dust_2_CS2.jpg");
+}
+
+.mapa-nuke {
+  --tlo-mapy: url("image/Nuke_CS2.jpg");
+}
+
+/* Responsywność */
+@media (max-width: 960px) {
+  .siatka-map {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .siatka-map {
+    grid-template-columns: 1fr;
+  }
+
+  .kafelek-mapy {
+    min-height: 165px;
+    border-radius: 28px;
+  }
+
+  .kafelek-mapy span {
+    font-size: 1.75rem;
+  }
+}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="granaty_mirage.css">
+  <title>Mirage — Radar Granatów</title>
+</head>
+<body>
+
+  <div class="uklad-radaru" id="uklad-radaru">
+
+    <!-- BOCZNA NAWIGACJA Z FILTROWANIEM -->
+    <aside class="panel-boczny">
+      <a href="granaty_mapy.html" class="przycisk-powrot">← powrót do map</a>
+
+      <div class="bok-tytul">MIRAGE</div>
+
+      <nav class="nawigacja-boczna" aria-label="Filtr granatów na mapie">
+        <button type="button" class="filtr-btn aktywny" data-filtr="wszystkie">Wszystkie</button>
+        <button type="button" class="filtr-btn" data-filtr="smoke">Smoke</button>
+        <button type="button" class="filtr-btn" data-filtr="flash">Flash</button>
+        <button type="button" class="filtr-btn" data-filtr="molotov">Molotov</button>
+      </nav>
+    </aside>
+
+    <!-- PANEL Z FILMAMI (pojawia się po kliknięciu granatu, spychając mapę w prawo) -->
+    <section class="panel-filmow" id="panel-filmow" aria-hidden="true">
+      <div class="panel-filmow-naglowek">
+        <div>
+          <span class="badge-typ" id="film-typ">SMOKE</span>
+          <h2 id="film-tytul">Nazwa pozycji</h2>
+        </div>
+        <button type="button" class="zamknij-filmy-btn" id="zamknij-filmy">✕ Zamknij</button>
+      </div>
+
+      <p class="film-opis" id="film-opis">Wybierz granat z radaru, aby zobaczyć poradniki wideo.</p>
+
+      <div class="lista-filmow" id="lista-filmow"></div>
+    </section>
+
+    <!-- RADAR (na początku na środku, po kliknięciu ikonki przechodzi na prawo) -->
+    <main class="radar-wrapper">
+      <div class="radar-box">
+        <img src="De_mirage_radar.jpg" alt="Radar mapy Mirage" class="radar-img">
+
+        <!-- 1. Górny punkt -->
+        <a href="#smoke-1" class="ikona-granatu typ-smoke" data-id="smoke-1" data-typ="smoke" style="top: 29%; left: 41%;" data-nazwa="Smoke 1">
+          <img src="image/smoke_img.png" alt="Smoke 1">
+        </a>
+
+        <!-- 2. Punkt lekko niżej i w prawo -->
+        <a href="#smoke-2" class="ikona-granatu typ-smoke" data-id="smoke-2" data-typ="smoke" style="top: 36%; left: 47.2%;" data-nazwa="SHORT">
+          <img src="image/smoke_img.png" alt="SHORT">
+        </a>
+
+        <!-- 3. Lewy punkt -->
+        <a href="#smoke-3" class="ikona-granatu typ-smoke" data-id="smoke-3" data-typ="smoke" style="top: 40%; left: 17.3%;" data-nazwa="Smoke 3">
+          <img src="image/smoke_img.png" alt="Smoke 3">
+        </a>
+
+        <!-- 4. Punkt obok lewego (w prawo) -->
+        <a href="#smoke-4" class="ikona-granatu typ-smoke" data-id="smoke-4" data-typ="smoke" style="top: 40%; left: 25%;" data-nazwa="Smoke 4">
+          <img src="image/smoke_img.png" alt="Smoke 4">
+        </a>
+
+        <!-- 5. Prawy punkt na środku -->
+        <a href="#smoke-5" class="ikona-granatu typ-smoke" data-id="smoke-5" data-typ="smoke" style="top: 42%; left: 63%;" data-nazwa="Smoke 5">
+          <img src="image/smoke_img.png" alt="Smoke 5">
+        </a>
+
+        <!-- 6. Środkowy punkt po lewej -->
+        <a href="#smoke-6" class="ikona-granatu typ-smoke" data-id="smoke-6" data-typ="smoke" style="top: 45.7%; left: 41%;" data-nazwa="Smoke 6">
+          <img src="image/smoke_img.png" alt="Smoke 6">
+        </a>
+
+        <!-- 7. Centralny punkt -->
+        <a href="#smoke-7" class="ikona-granatu typ-smoke" data-id="smoke-7" data-typ="smoke" style="top: 50%; left: 50%;" data-nazwa="Smoke 7">
+          <img src="image/smoke_img.png" alt="Smoke 7">
+        </a>
+
+        <!-- 8. Dolna para — lewy -->
+        <a href="#smoke-8" class="ikona-granatu typ-smoke" data-id="smoke-8" data-typ="smoke" style="top: 64%; left: 49%;" data-nazwa="Smoke 8">
+          <img src="image/smoke_img.png" alt="Smoke 8">
+        </a>
+
+        <!-- 9. Dolna para — prawy -->
+        <a href="#smoke-9" class="ikona-granatu typ-smoke" data-id="smoke-9" data-typ="smoke" style="top: 64%; left: 54%;" data-nazwa="Smoke 9">
+          <img src="image/smoke_img.png" alt="Smoke 9">
+        </a>
+
+        <!-- 10. Dolny punkt na dole mapy -->
+        <a href="#smoke-10" class="ikona-granatu typ-smoke" data-id="smoke-10" data-typ="smoke" style="top: 81%; left: 45%;" data-nazwa="Smoke 10">
+          <img src="image/smoke_img.png" alt="Smoke 10">
+        </a>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    const bazaGranatow = {
+      "smoke-1": {
+        tytul: "Smoke 1",
+        typ: "SMOKE",
+        opis: "Opis rzutu dla Smoke 1.",
+        filmy: [{ nazwa: "Wariant 1 — z T Spawn", embed: "" }]
+      },
+      "smoke-2": {
+        tytul: "SHORT",
+        typ: "SMOKE",
+        opis: "Smoke na Shorta z różnych pozycji.",
+        filmy: [
+          {
+            nazwa: "z T spawn:",
+            embed: "https://www.youtube.com/embed/omm3sX06xlg"
+          },
+          {
+            nazwa: "Wariant 2 — z Top Mid",
+            embed: ""
+          }
+        ]
+      },
+      "smoke-3": { tytul: "Smoke 3", typ: "SMOKE", opis: "Opis rzutu dla Smoke 3.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-4": { tytul: "Smoke 4", typ: "SMOKE", opis: "Opis rzutu dla Smoke 4.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-5": { tytul: "Smoke 5", typ: "SMOKE", opis: "Opis rzutu dla Smoke 5.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-6": { tytul: "Smoke 6", typ: "SMOKE", opis: "Opis rzutu dla Smoke 6.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-7": { tytul: "Smoke 7", typ: "SMOKE", opis: "Opis rzutu dla Smoke 7.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-8": { tytul: "Smoke 8", typ: "SMOKE", opis: "Opis rzutu dla Smoke 8.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-9": { tytul: "Smoke 9", typ: "SMOKE", opis: "Opis rzutu dla Smoke 9.", filmy: [{ nazwa: "Wariant 1", embed: "" }] },
+      "smoke-10": {
+        tytul: "Smoke 10",
+        typ: "SMOKE",
+        opis: "Opis rzutu dla Smoke 10.",
+        filmy: [
+          {
+            nazwa: "smoke ct z rampy",
+            embed: "https://www.youtube.com/embed/9rIKnRhYiMw"
+          }
+        ]
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const uklad = document.getElementById("uklad-radaru");
+      const panelFilmow = document.getElementById("panel-filmow");
+      const zamknijBtn = document.getElementById("zamknij-filmy");
+      const filmTyp = document.getElementById("film-typ");
+      const filmTytul = document.getElementById("film-tytul");
+      const filmOpis = document.getElementById("film-opis");
+      const listaFilmow = document.getElementById("lista-filmow");
+
+      const przyciskiFiltru = document.querySelectorAll(".filtr-btn");
+      const ikonyGranatow = document.querySelectorAll(".ikona-granatu");
+
+      let aktywnyFiltr = "wszystkie";
+      let wybranyGranatId = null;
+
+      function odswiezWidocznoscIkon() {
+        ikonyGranatow.forEach((ikona) => {
+          const pasujeDoFiltra =
+            aktywnyFiltr === "wszystkie" || ikona.dataset.typ === aktywnyFiltr;
+
+          const pasujeDoWyboru =
+            !wybranyGranatId || ikona.dataset.id === wybranyGranatId;
+
+          ikona.classList.toggle("ukryta", !(pasujeDoFiltra && pasujeDoWyboru));
+          ikona.classList.toggle("wybrana", ikona.dataset.id === wybranyGranatId);
+        });
+      }
+
+      function zamknijPanelFilmow() {
+        wybranyGranatId = null;
+        uklad.classList.remove("widok-podzielony");
+        panelFilmow.setAttribute("aria-hidden", "true");
+        odswiezWidocznoscIkon();
+      }
+
+      przyciskiFiltru.forEach((przycisk) => {
+        przycisk.addEventListener("click", () => {
+          aktywnyFiltr = przycisk.dataset.filtr;
+          wybranyGranatId = null;
+
+          uklad.classList.remove("widok-podzielony");
+          panelFilmow.setAttribute("aria-hidden", "true");
+
+          przyciskiFiltru.forEach((btn) => btn.classList.remove("aktywny"));
+          przycisk.classList.add("aktywny");
+
+          odswiezWidocznoscIkon();
+        });
+      });
+
+      ikonyGranatow.forEach((ikona) => {
+        ikona.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          const id = ikona.dataset.id;
+          wybranyGranatId = id;
+
+          const dane = bazaGranatow[id] || {
+            tytul: ikona.dataset.nazwa || "Granat",
+            typ: (ikona.dataset.typ || "SMOKE").toUpperCase(),
+            opis: "Tutaj pojawi się opis rzutu.",
+            filmy: [{ nazwa: "Film 1", embed: "" }]
+          };
+
+          filmTyp.textContent = dane.typ;
+          filmTytul.textContent = dane.tytul;
+          filmOpis.textContent = dane.opis;
+
+          listaFilmow.innerHTML = dane.filmy.map((film) => {
+            if (film.embed) {
+              return `
+                <article class="karta-filmu">
+                  <h3>${film.nazwa}</h3>
+                  <div class="wideo-proporcje">
+                    <iframe src="${film.embed}" title="${film.nazwa}" allowfullscreen></iframe>
+                  </div>
+                </article>
+              `;
+            }
+            return `
+              <article class="karta-filmu">
+                <h3>${film.nazwa}</h3>
+                <div class="wideo-placeholder">Miejsce na film (${film.nazwa})</div>
+              </article>
+            `;
+          }).join("");
+
+          uklad.classList.add("widok-podzielony");
+          panelFilmow.setAttribute("aria-hidden", "false");
+          odswiezWidocznoscIkon();
+        });
+      });
+
+      zamknijBtn.addEventListener("click", zamknijPanelFilmow);
+    });
+  </script>
+
+</body>
+</html>
